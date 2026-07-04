@@ -39,3 +39,52 @@ local_settings.py
 .env
 .env.*
 !.env.example
+
+
+# IDEs
+
+.vscode/
+.idea/
+
+# Allow shared VS Code settings if desired
+!.vscode/extensions.json
+!.vscode/settings.json
+
+
+# Operating System
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+
+# Logs
+
+*.log
+logs/
+*.pid
+
+
+# Temporary Files
+
+tmp/
+temp/
+.cache/
+
+
+
+
+# PostgreSQL
+
+*.dump
+*.sql
+
+
+# Render
+
+.render/
+
+
+# Git
+
+*.orig
