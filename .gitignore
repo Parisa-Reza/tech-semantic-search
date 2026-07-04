@@ -1,1 +1,41 @@
+# Python
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+
+# Virtual Environment
+
+venv/
+.venv/
+env/
+ENV/
+
+
+# Django
+
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Local settings
+local_settings.py
+
+
+# Environment Variables
+
 .env
+.env.*
+!.env.example
