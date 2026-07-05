@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tech Semantic Search</title>
+    <link rel="stylesheet" href="{% static 'articles/css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Tech Semantic Search</h1>
+
+    <div class="search-actions">
+        <input id="searchBox" type="text" placeholder="Search technical topics...">
+        <button onclick="searchArticles()">Search</button>
+        <button type="button" onclick="refreshArticles()">Refresh</button>
+    </div>
+
+    <div id="results"></div>
+
+</div>
+
+<script src="{% static 'articles/js/app.js' %}"></script>
+
+</body>
+</html>
