@@ -5,9 +5,18 @@ from .services.embedding_service import generate_embedding
 
 
 class ArticleSerializer(serializers.ModelSerializer):
+    distance = serializers.FloatField(read_only=True)
     class Meta:
         model = Article
-        fields = "__all__"
+        fields = [
+            "id",
+            "title",
+            "content",
+            "embedding",
+            "distance",
+            "created_at",
+            "updated_at",
+        ]
     # here we override the create method to generate the embedding before saving the article
     def create(self, validated_data):
 
