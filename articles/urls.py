@@ -1,7 +1,10 @@
 from django.urls import path
 
-from .views import ArticleDetailView, ArticleListCreateView, ArticleSearchView
-
+from .views import (
+    ArticleListCreateView,
+    ArticleDetailView,
+    ArticleSearchView,
+)
 
 urlpatterns = [
     path("", ArticleListCreateView.as_view(), name="article-list"),
