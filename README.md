@@ -4,11 +4,8 @@ A simple Django app for searching tech articles by meaning, not just exact words
 
 ## Video Demo
 
-Add your demo video link here:
+[Demo video](<https://www.dropbox.com/scl/fi/n9698fksmsvae5uu585v9/vector-search.mp4?rlkey=xa2307qc9979fbvzriyty5286&st=7zz18kc3&dl=0>)
 
-```text
-https://your-demo-video-link.com
-```
 
 ## Tech Stack
 
