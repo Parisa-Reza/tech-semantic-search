@@ -3,6 +3,7 @@ from .services.search_service import semantic_search
 
 from .models import Article
 from .serializers import ArticleSerializer
+from rest_framework.exceptions import ValidationError
 
 
 class ArticleListCreateView(generics.ListCreateAPIView): 
@@ -16,16 +17,35 @@ class ArticleDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Article.objects.all()
     serializer_class = ArticleSerializer
 
-
 class ArticleSearchView(generics.ListAPIView):
     serializer_class = ArticleSerializer
 
     def get_queryset(self):
-        query = self.request.query_params.get("q", "")
+        query = self.request.query_params.get("q", "").strip()
 
         if not query:
-            return Article.objects.none()
+            raise ValidationError(
+                {"q": "Query parameter is required."}
+            )
 
-        return semantic_search(query)
+        limit = self.request.query_params.get("limit", "3")
 
+        try:
+            limit = int(limit)
+        except ValueError:
+            raise ValidationError(
+                {"limit": "Limit must be an integer."}
+            )
+
+        if limit < 1:
+            raise ValidationError(
+                {"limit": "Limit must be at least 1."}
+            )
+
+        if limit > 20:
+            raise ValidationError(
+                {"limit": "Limit cannot exceed 20."}
+            )
+
+        return semantic_search(query, limit)
 
