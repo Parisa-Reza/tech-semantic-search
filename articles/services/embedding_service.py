@@ -4,9 +4,16 @@ from sentence_transformers import SentenceTransformer
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
-model = SentenceTransformer(MODEL_NAME)
+model = None
+
+
+def get_model() -> SentenceTransformer:
+    global model
+    if model is None:
+        model = SentenceTransformer(MODEL_NAME)
+    return model
 
 
 def generate_embedding(text: str) -> List[float]:
-    embedding = model.encode(text)
+    embedding = get_model().encode(text)
     return embedding.tolist()

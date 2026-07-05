@@ -1,4 +1,21 @@
 services:
+  web:
+    build: .
+    container_name: tech-semantic-search-web
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+
   db:
     image: pgvector/pgvector:pg17
     container_name: tech-semantic-search-db
