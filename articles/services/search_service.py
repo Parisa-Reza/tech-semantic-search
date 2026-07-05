@@ -4,7 +4,7 @@ from articles.models import Article
 from articles.services.embedding_service import generate_embedding
 
 
-def semantic_search(query: str):
+def semantic_search(query: str,  limit: int = 2):
     """
     Perform a semantic search for articles based on the given query.
     This function generates an embedding for the query and retrieves articles
@@ -20,7 +20,7 @@ def semantic_search(query: str):
                 query_embedding
             )
         )
-        .order_by("distance")
+        .order_by("distance")[:limit]
     )
 
     return articles
