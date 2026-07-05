@@ -4,12 +4,24 @@ from .services.search_service import semantic_search
 from .models import Article
 from .serializers import ArticleSerializer
 from rest_framework.exceptions import ValidationError
+from django.shortcuts import render
+
+from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import AllowAny
+
+
+class CsrfExemptSessionAuthentication(SessionAuthentication):
+    def enforce_csrf(self, request):
+        return  # disables CSRF check
 
 
 class ArticleListCreateView(generics.ListCreateAPIView): 
     # view to list all articles and create a new article
     queryset = Article.objects.all().order_by("-created_at")
     serializer_class = ArticleSerializer
+
+    authentication_classes = [CsrfExemptSessionAuthentication]
+    permission_classes = [AllowAny]
 
 
 class ArticleDetailView(generics.RetrieveUpdateDestroyAPIView):
@@ -49,3 +61,8 @@ class ArticleSearchView(generics.ListAPIView):
 
         return semantic_search(query, limit)
 
+
+
+
+def index(request):
+    return render(request, "articles/index.html")
